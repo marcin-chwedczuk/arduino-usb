@@ -19,3 +19,7 @@
 .idea/
 *.swp
 *.swo
+
+# --- PlatformIO ---
+# VS Code PIO extension auto-creates a .gitignore in each project; arduino/.gitignore already covers it
+arduino/*/.gitignore
