@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.TitledPane?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<VBox minHeight="100" minWidth="300"
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.VBox?>
+<VBox prefHeight="400" prefWidth="600"
       styleClass="mainWindow" stylesheets="@MainWindow.css"
       xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/"
       fx:controller="pl.marcinchwedczuk.arduinousb.gui.mainwindow.MainWindow"
       fx:id="mainWindow">
     <children>
-        <Button onAction="#clicked">Click me!</Button>
-        <Label fx:id="label" />
+        <Button fx:id="refreshButton" onAction="#refreshDevices">Refresh USB devices</Button>
+        <ListView fx:id="deviceList" VBox.vgrow="ALWAYS" />
     </children>
 </VBox>

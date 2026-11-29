@@ -22,6 +22,7 @@
             <!-- Needed to make module code accessible outside module e.g. in unit tests. -->
             --add-opens pl.marcinchwedczuk.arduinousb.gui/pl.marcinchwedczuk.arduinousb.gui=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.arduinousb.gui/pl.marcinchwedczuk.arduinousb.gui.mainwindow=ALL-UNNAMED
+            --enable-native-access=net.codecrete.usb
         </extra-jvm-options-when-running-tests>
     </properties>
 
@@ -30,6 +31,10 @@
         <dependency>
             <groupId>pl.marcinchwedczuk.arduinousb</groupId>
             <artifactId>domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pl.marcinchwedczuk.arduinousb</groupId>
+            <artifactId>usb-javadoesusb</artifactId>
         </dependency>
 
         <!-- External -->
@@ -166,6 +171,9 @@
                     <options>
                         <!-- Enable assertions -->
                         <option>-ea</option>
+
+                        <!-- java-does-usb calls native OS APIs via the FFM API -->
+                        <option>--enable-native-access=net.codecrete.usb</option>
 
                         <!-- uncomment to enable debugger's "Attach to Process..." -->
                         <!--

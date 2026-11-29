@@ -18,12 +18,23 @@
     <properties>
         <extra-jvm-options-when-running-tests>
             <!-- Needed to make module code accessible outside module e.g. in unit tests. -->
-            --add-opens pl.marcinchwedczuk.arduinousb.domain/pl.marcinchwedczuk.arduinousb.domain=ALL-UNNAMED
+            --add-opens pl.marcinchwedczuk.arduinousb.domain/pl.marcinchwedczuk.arduinousb.domain.usb=ALL-UNNAMED
         </extra-jvm-options-when-running-tests>
     </properties>
 
     <dependencies>
+        <!-- Other modules -->
+        <dependency>
+            <groupId>pl.marcinchwedczuk.arduinousb</groupId>
+            <artifactId>usb-api</artifactId>
+        </dependency>
+
         <!-- Test dependencies -->
+        <dependency>
+            <groupId>pl.marcinchwedczuk.arduinousb</groupId>
+            <artifactId>usb-fakes</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>

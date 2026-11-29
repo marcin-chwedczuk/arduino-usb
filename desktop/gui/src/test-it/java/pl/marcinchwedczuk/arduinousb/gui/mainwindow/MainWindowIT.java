@@ -29,15 +29,10 @@ public class MainWindowIT {
     public void application_starts_properly() {
         // Visit https://github.com/TestFX/TestFX
         // to learn how to test.
-        assertThat(robot.lookup(".button").queryButton())
-                .hasText("Click me!");
+        assertThat(robot.lookup("#refreshButton").queryButton())
+                .hasText("Refresh USB devices");
 
-        assertThat(robot.lookup("#label").queryLabeled())
-                .hasText("'Hello, world!'");
-
-        robot.clickOn(robot.lookup(".button").queryButton());
-
-        assertThat(robot.lookup("#label").queryLabeled())
-                .hasText("Clicked!!!");
+        assertThat(robot.lookup("#deviceList").queryListView())
+                .isVisible();
     }
 }

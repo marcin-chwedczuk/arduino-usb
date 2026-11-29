@@ -1,5 +1,6 @@
 module pl.marcinchwedczuk.arduinousb.gui {
     requires pl.marcinchwedczuk.arduinousb.domain;
+    requires pl.marcinchwedczuk.arduinousb.usb.javadoesusb;
 
     requires javafx.controls;
     requires javafx.fxml;

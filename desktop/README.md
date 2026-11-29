@@ -8,6 +8,15 @@ JavaFX GUI for the ATmega1284 software-USB device. Based on the [javafx-template
 * assertJ and jUnit 5 used for unit testing
 * TestFX used for integration testing
 
+### Modules
+| Module | Contents | Depends on |
+|---|---|---|
+| `usb-api` | `UsbBackend` interface and value types (`UsbDeviceInfo`) | – |
+| `usb-javadoesusb` | `UsbBackend` implemented with [java-does-usb](https://github.com/manuelbl/JavaDoesUSB) — the only module that uses the library | `usb-api` |
+| `usb-fakes` | In-memory `UsbBackend` for tests | `usb-api` |
+| `domain` | `UsbService`: runs all USB calls on a single `usb-worker` thread | `usb-api` (tests: `usb-fakes`) |
+| `gui` | JavaFX app; wires `JavaDoesUsbBackend` into `UsbService` | `domain`, `usb-javadoesusb` |
+
 ### How to run application
 ```
 ./mvnw javafx:run -pl gui
